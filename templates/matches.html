@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Background Generator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #bdc3c7;
+            margin-bottom: 30px;
+        }
+
+        .linkedin-background {
+            width: 1128px;
+            height: 282px;
+            position: relative;
+            margin: 20px auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #0f1419 0%, #1a252f 25%, #2c3e50 50%, #34495e 75%, #4a6741 100%);
+        }
+
+        .background-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 1px, transparent 1px),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 1px, transparent 1px),
+                radial-gradient(circle at 40% 60%, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 100px 100px, 80px 80px, 120px 120px;
+        }
+
+        .code-lines {
+            position: absolute;
+            top: 30px;
+            left: 50px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+
+        .code-line {
+            margin-bottom: 8px;
+            animation: typewriter 4s infinite;
+            opacity: 0.8;
+        }
+
+        .code-line:nth-child(1) { animation-delay: 0s; color: #61dafb; }
+        .code-line:nth-child(2) { animation-delay: 0.5s; color: #98fb98; }
+        .code-line:nth-child(3) { animation-delay: 1s; color: #ffd700; }
+        .code-line:nth-child(4) { animation-delay: 1.5s; color: #ff6b6b; }
+        .code-line:nth-child(6) { animation-delay: 2.5s; color: #dda0dd; }
+        .code-line:nth-child(7) { animation-delay: 3s; color: #87ceeb; }
+
+        @keyframes typewriter {
+            0%, 100% { opacity: 0.6; transform: translateX(0); }
+            50% { opacity: 1; transform: translateX(5px); }
+        }
+
+        .main-text {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            text-align: right;
+        }
+
+        .main-title {
+            font-size: 42px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            line-height: 1.1;
+        }
+
+        .main-subtitle {
+            font-size: 18px;
+            color: #bdc3c7;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            max-width: 450px;
+            margin-left: auto;
+            align-items: center;
+        }
+
+        .tech-item {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            margin: 2px;
+        }
+
+        .tech-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-icon:nth-child(1) {
+            top: 20%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        .floating-icon:nth-child(2) {
+            top: 60%;
+            left: 25%;
+            animation-delay: 2s;
+        }
+
+        .floating-icon:nth-child(3) {
+            top: 30%;
+            left: 70%;
+            animation-delay: 4s;
+        }
+
+        .floating-icon:nth-child(4) {
+            top: 70%;
+            left: 80%;
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-15px) rotate(5deg); }
+            66% { transform: translateY(-5px) rotate(-3deg); }
+        }
+
+        .download-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #0077b5, #00a0dc);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,119,181,0.3);
+        }
+
+        .preview-info {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .edit-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        .edit-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        .edit-input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">LinkedIn Orqa Fon Rasmi</h1>
+        <p class="subtitle">Python Backend Developer uchun professional banner</p>
+
+        <div class="linkedin-background" id="backgroundCanvas">
+            <div class="background-pattern"></div>
+
+            <div class="code-lines">
+                <div class="code-line">from django.db import models</div>
+                <div class="code-line">from django.contrib.auth.models import User</div>
+                <div class="code-line">from rest_framework import viewsets</div>
+                <div class="code-line">class PostViewSet(viewsets.ModelViewSet):</div>
+                <div class="code-line">    queryset = Post.objects.all()</div>
+                <div class="code-line">    serializer_class = PostSerializer</div>
+                <div class="code-line">    permission_classes = [IsAuthenticated]</div>
+            </div>
+
+            <div class="main-text">
+                <div class="main-title" id="mainTitle">Python Developer</div>
+                <div class="main-subtitle" id="mainSubtitle">Backend Architecture & API Development</div>
+                <div class="tech-stack">
+                    <span class="tech-item">Django</span>
+                    <span class="tech-item">DRF</span>
+                    <span class="tech-item">PostgreSQL</span>
+                    <span class="tech-item">Redis</span>
+                    <span class="tech-item">Docker</span>
+                </div>
+            </div>
+
+            <div class="floating-elements">
+                <div class="floating-icon">🐍</div>
+                <div class="floating-icon">⚡</div>
+                <div class="floating-icon">🚀</div>
+                <div class="floating-icon">💻</div>
+            </div>
+        </div>
+
+        <div class="edit-section">
+            <h3>Matnni Tahrirlash:</h3>
+            <input type="text" class="edit-input" placeholder="Asosiy sarlavha" id="titleInput" value="Python Developer">
+            <input type="text" class="edit-input" placeholder="Qo'shimcha matn" id="subtitleInput" value="Backend Architecture & API Development">
+            <button class="download-btn" onclick="updateText()">Matnni Yangilash</button>
+        </div>
+
+        <div class="download-section">
+            <button class="download-btn" onclick="downloadBackground()">PNG Formatida Yuklab Olish</button>
+            <button class="download-btn" onclick="downloadBackgroundJPG()">JPG Formatida Yuklab Olish</button>
+
+            <div class="preview-info">
+                <strong>📏 O'lchamlar:</strong> 1128 x 282 piksel (LinkedIn banner standart o'lchami)<br>
+                <strong>🎨 Xususiyatlar:</strong> Professional gradient, kod elementlari, floating animatsiyalar<br>
+                <strong>💼 Stil:</strong> Modern, tech-oriented, professional<br>
+                <strong>🔧 Texnologiyalar:</strong> Django, FastAPI, PostgreSQL, Redis, Docker, AWS
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateText() {
+            const titleInput = document.getElementById('titleInput').value;
+            const subtitleInput = document.getElementById('subtitleInput').value;
+
+            if (titleInput) {
+                document.getElementById('mainTitle').textContent = titleInput;
+            }
+            if (subtitleInput) {
+                document.getElementById('mainSubtitle').textContent = subtitleInput;
+            }
+        }
+
+        function downloadBackground() {
+            downloadAsImage('png');
+        }
+
+        function downloadBackgroundJPG() {
+            downloadAsImage('jpeg');
+        }
+
+        function downloadAsImage(format) {
+            const element = document.getElementById('backgroundCanvas');
+
+            // Create canvas
+            const canvas = document.createElement('canvas');
+            canvas.width = 1128;
+            canvas.height = 282;
+            const ctx = canvas.getContext('2d');
+
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, 1128, 282);
+            gradient.addColorStop(0, '#0f1419');
+            gradient.addColorStop(0.25, '#1a252f');
+            gradient.addColorStop(0.5, '#2c3e50');
+            gradient.addColorStop(0.75, '#34495e');
+            gradient.addColorStop(1, '#4a6741');
+
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 1128, 282);
+
+            // Add pattern overlay
+            ctx.globalAlpha = 0.1;
+            for (let i = 0; i < 20; i++) {
+                ctx.beginPath();
+                ctx.arc(Math.random() * 1128, Math.random() * 282, 1, 0, 2 * Math.PI);
+                ctx.fillStyle = 'white';
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            // Add code text
+            ctx.font = '14px Courier New';
+            ctx.fillStyle = '#61dafb';
+            ctx.fillText('from django.db import models', 50, 50);
+            ctx.fillStyle = '#98fb98';
+            ctx.fillText('from django.contrib.auth.models import User', 50, 75);
+            ctx.fillStyle = '#ffd700';
+            ctx.fillText('from rest_framework import viewsets', 50, 100);
+            ctx.fillStyle = '#ff6b6b';
+            ctx.fillText('class PostViewSet(viewsets.ModelViewSet):', 50, 125);
+            ctx.fillStyle = '#4ecdc4';
+            ctx.fillText('    queryset = Post.objects.all()', 50, 150);
+            ctx.fillStyle = '#dda0dd';
+            ctx.fillText('    serializer_class = PostSerializer', 50, 175);
+            ctx.fillStyle = '#87ceeb';
+            ctx.fillText('    permission_classes = [IsAuthenticated]', 50, 200);
+
+            // Add main title
+            ctx.font = 'bold 42px Segoe UI';
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'right';
+            ctx.shadowColor = 'rgba(0,0,0,0.3)';
+            ctx.shadowBlur = 8;
+            ctx.shadowOffsetY = 4;
+
+            const mainTitle = document.getElementById('mainTitle').textContent;
+            const mainSubtitle = document.getElementById('mainSubtitle').textContent;
+
+            ctx.fillText(mainTitle, 1048, 120);
+
+            ctx.font = '18px Segoe UI';
+            ctx.fillStyle = '#bdc3c7';
+            ctx.shadowBlur = 0;
+            ctx.fillText(mainSubtitle, 1048, 150);
+
+            // Add tech stack with better spacing
+            const techItems = ['Django', 'DRF', 'PostgreSQL', 'Redis', 'Docker'];
+            ctx.font = '13px Segoe UI';
+            ctx.fillStyle = '#ffffff';
+            let xPos = 1048;
+            const yPos = 185;
+
+            for (let i = techItems.length - 1; i >= 0; i--) {
+                const text = techItems[i];
+                const textWidth = ctx.measureText(text).width;
+                const padding = 16;
+                const itemWidth = textWidth + padding * 2;
+
+                xPos -= itemWidth + 15;
+
+                // Draw rounded rectangle background with better visibility
+                ctx.fillStyle = 'rgba(255,255,255,0.15)';
+                ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.roundRect(xPos, yPos - 12, itemWidth, 24, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                // Draw text
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText(text, xPos + padding, yPos + 2);
+            }
+
+            // Add floating icons
+            ctx.font = '24px Arial';
+            ctx.fillStyle = 'rgba(255,255,255,0.3)';
+            ctx.textAlign = 'center';
+            ctx.fillText('🐍', 169, 76);
+            ctx.fillText('⚡', 282, 189);
+            ctx.fillText('🚀', 789, 115);
+            ctx.fillText('💻', 901, 227);
+
+            // Download
+            const link = document.createElement('a');
+            link.download = `linkedin-background-python-developer.${format}`;
+            link.href = canvas.toDataURL(`image/${format}`, 0.9);
+            link.click();
+        }
+
+        // Add rounded rectangle method for older browsers
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+                if (w < 2 * r) r = w / 2;
+                if (h < 2 * r) r = h / 2;
+                this.beginPath();
+                this.moveTo(x + r, y);
+                this.arcTo(x + w, y,  x + w, y + h, r);
+                this.arcTo(x + w, y + h, x, y + h, r);
+                this.arcTo(x, y + h, x, y, r);
+                this.arcTo(x, y, x + w, y, r);
+                this.closePath();
+                return this;
+            }
+        }
+    </script>
+</body>
+</html>
